@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Logística | Sistema de Gestão de Entregas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #111827;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Animação de fundo */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        /* Header Corporativo */
+        .top-bar {
+            background: rgba(10, 38, 71, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 32px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .main-header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0A2647, #2C7DA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #6B7280;
+            margin-top: 4px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: right;
+            background: linear-gradient(135deg, #f5f7fa, #fff);
+            padding: 8px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-item .label {
+            font-size: 11px;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-item .value {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0A2647, #2C7DA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* Cards com efeito glassmorphism */
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05));
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header h2 i {
+            font-size: 22px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Forms */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .form-group label .required {
+            color: #DC2626;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+            transform: scale(1.01);
+        }
+
+        /* Botões com animações */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* Tabelas com animação */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            font-weight: 700;
+            color: #1a1a2e;
+            border-bottom: 2px solid rgba(102,126,234,0.3);
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            color: #4B5563;
+            transition: background 0.2s;
+        }
+
+        tr {
+            transition: all 0.2s;
+        }
+
+        tr:hover td {
+            background: rgba(102,126,234,0.05);
+            transform: scale(1.01);
+        }
+
+        /* Status Badges animados */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .status-pendente {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #d63031;
+        }
+
+        .status-em-rota {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+        }
+
+        .status-entregue {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+            color: white;
+        }
+
+        /* Filtro Bar */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select {
+            min-width: 200px;
+        }
+
+        /* KPI Cards animados */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: transform 0.3s;
+        }
+
+        .kpi-card:hover .kpi-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .kpi-icon i {
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0A2647, #2C7DA0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Alertas animados */
+        .alert {
+            padding: 14px 20px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-size: 13px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        /* Loading spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 38, 71, 0.95);
+            backdrop-filter: blur(10px);
+            color: #9CA3AF;
+            padding: 32px;
+            margin-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-stats {
+                justify-content: center;
+            }
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .filter-bar {
+                width: 100%;
+            }
+            .filter-bar select {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span><i class="fas fa-headset"></i> Suporte 24/7: 0800 123 4567</span>
+        <span><i class="fas fa-envelope"></i> operacoes@flashlogistica.com.br</span>
+        <span><i class="fas fa-clock"></i> Atendimento 24 horas</span>
+    </div>
+
+    <!-- Main Header -->
+    <div class="main-header">
+        <div class="logo">
+            <h1>FLASH <span>LOGÍSTICA</span></h1>
+            <p><i class="fas fa-rocket"></i> Entregas rápidas e seguras</p>
+        </div>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="label">Sistema desde</div>
+                <div class="value">2018</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Entregas realizadas</div>
+                <div class="value" id="totalEntregasRealizadas">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Taxa de sucesso</div>
+                <div class="value">98.7%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- KPI Dashboard -->
+        <div class="kpi-grid">
+            <div class="kpi-card" onclick="filtrarPorStatus('')">
+                <div class="kpi-icon"><i class="fas fa-boxes"></i></div>
+                <div class="kpi-value" id="kpiTotal">0</div>
+                <div class="kpi-label">Total de Entregas</div>
+            </div>
+            <div class="kpi-card" onclick="filtrarPorStatus('pendente')">
+                <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+                <div class="kpi-value" id="kpiPendentes">0</div>
+                <div class="kpi-label">Em Aberto</div>
+            </div>
+            <div class="kpi-card" onclick="filtrarPorStatus('em rota')">
+                <div class="kpi-icon"><i class="fas fa-truck"></i></div>
+                <div class="kpi-value" id="kpiEmRota">0</div>
+                <div class="kpi-label">Em Rota</div>
+            </div>
+            <div class="kpi-card" onclick="filtrarPorStatus('entregue')">
+                <div class="kpi-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="kpi-value" id="kpiEntregues">0</div>
+                <div class="kpi-label">Entregues</div>
+            </div>
+        </div>
+
+        <!-- Cadastros em Grid -->
+        <div class="grid-2">
+            <!-- Cadastrar Veículo -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-truck"></i> Cadastrar Veículo</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Placa <span class="required">*</span></label>
+                        <input type="text" id="placa" placeholder="ABC-1D23">
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo <span class="required">*</span></label>
+                        <input type="text" id="modelo" placeholder="Mercedes-Benz Sprinter">
+                    </div>
+                    <button class="btn btn-primary" onclick="cadastrarVeiculo()">
+                        <i class="fas fa-save"></i> Cadastrar Veículo
+                    </button>
+                    <div id="veiculoMsg" class="alert"></div>
+                </div>
+            </div>
+
+            <!-- Cadastrar Motorista -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-id-card"></i> Cadastrar Motorista</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Nome Completo <span class="required">*</span></label>
+                        <input type="text" id="nomeMotorista" placeholder="Carlos Alberto Silva">
+                    </div>
+                    <div class="form-group">
+                        <label>CNH <span class="required">*</span></label>
+                        <input type="text" id="cnh" placeholder="12345678900">
+                    </div>
+                    <button class="btn btn-primary" onclick="cadastrarMotorista()">
+                        <i class="fas fa-save"></i> Cadastrar Motorista
+                    </button>
+                    <div id="motoristaMsg" class="alert"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nova Entrega -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-plus-circle"></i> Nova Entrega</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Motorista</label>
+                        <select id="selectMotorista">
+                            <option value="">Selecione um motorista</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Veículo</label>
+                        <select id="selectVeiculo">
+                            <option value="">Selecione um veículo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destino</label>
+                        <input type="text" id="destino" placeholder="Rua das Acácias, 123 - São Paulo/SP">
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" onclick="criarEntrega()" style="width: 100%;">
+                            <i class="fas fa-plus"></i> Criar Entrega
+                        </button>
+                    </div>
+                </div>
+                <div id="entregaMsg" class="alert"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Entregas -->
+        <div class="card">
+            <div class="card-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                    <h2><i class="fas fa-list"></i> Gestão de Entregas</h2>
+                    <div class="filter-bar">
+                        <div class="form-group">
+                            <label>Filtrar por status</label>
+                            <select id="filtroStatus" onchange="carregarEntregas()">
+                                <option value="">📦 Todas as entregas</option>
+                                <option value="pendente">⏳ Pendentes</option>
+                                <option value="em rota">🚚 Em Rota</option>
+                                <option value="entregue">✅ Entregues</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-outline" onclick="carregarEntregas()">
+                            <i class="fas fa-search"></i> Filtrar
+                        </button>
+                        <button class="btn btn-primary" onclick="location.reload()">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Motorista</th>
+                                <th>Veículo</th>
+                                <th>Destino</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaEntregas">
+                            <tr><td colspan="6" style="text-align: center;"><div class="loading"></div> Carregando entregas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cadastros Existentes -->
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-users"></i> Motoristas Cadastrados</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Nome</th><th>CNH</th></tr>
+                            </thead>
+                            <tbody id="listaMotoristas">
+                                <tr><td colspan="3"><div class="loading"></div> Carregando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-truck"></i> Veículos Cadastrados</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Placa</th><th>Modelo</th></tr>
+                            </thead>
+                            <tbody id="listaVeiculos">
+                                <tr><td colspan="3"><div class="loading"></div> Carregando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <span>© 2024 Flash Logística - Todos os direitos reservados</span>
+            <span>Versão 2.0 | CNPJ 12.345.678/0001-90</span>
+            <span><i class="fas fa-shield-alt"></i> Sistema certificado ISO 9001:2021</span>
+            <span><i class="fas fa-chart-line"></i> Sucesso: 98.7%</span>
+        </div>
+    </div>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // ============================================
+        // CONFIGURAÇÃO DO SUPABASE
+        // ============================================
+        const SUPABASE_URL = 'https://baefabktabhkundairnd.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_EzBrIPZQrmejh3RYJoMnIw_JOmdj7cJ';
+        
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}" style="color: ${type === 'success' ? '#28a745' : '#dc3545'}; font-size: 20px;"></i>
+                <span>${message}</span>
+            `;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Filtrar por status clicando nos KPIs
+        function filtrarPorStatus(status) {
+            const filtroSelect = document.getElementById('filtroStatus');
+            filtroSelect.value = status;
+            carregarEntregas();
+            showToast(`Filtrando entregas: ${status || 'todas'}`, 'success');
+        }
+
+        // ============================================
+        // FUNÇÕES PRINCIPAIS
+        // ============================================
+
+        async function criarEntrega() {
+            const motoristaId = document.getElementById('selectMotorista').value;
+            const veiculoId = document.getElementById('selectVeiculo').value;
+            const destino = document.getElementById('destino').value;
+
+            if (!motoristaId || !veiculoId || !destino) {
+                showToast('Preencha todos os campos obrigatórios!', 'error');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="loading"></div> Processando...';
+            btn.disabled = true;
+
+            try {
+                const { data, error } = await supabase
+                    .from('entregas')
+                    .insert([{
+                        motorista_id: parseInt(motoristaId),
+                        veiculo_id: parseInt(veiculoId),
+                        destino: destino,
+                        status: 'pendente'
+                    }])
+                    .select();
+
+                if (error) throw error;
+
+                showToast('✅ Entrega criada com sucesso!', 'success');
+                document.getElementById('destino').value = '';
+                carregarEntregas();
+                atualizarKPIs();
+            } catch (error) {
+                showToast('❌ Erro: ' + error.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function listarEntregas(statusFiltro = null) {
+            let query = supabase.from('entregas').select(`
+                *,
+                motoristas (nome),
+                veiculos (placa, modelo)
+            `);
+
+            if (statusFiltro && statusFiltro !== '') {
+                query = query.eq('status', statusFiltro);
+            }
+
+            const { data, error } = await query;
+            if (error) throw error;
+            return data;
+        }
+
+        async function atualizarStatusEntrega(entregaId, novoStatus) {
+            const { data, error } = await supabase
+                .from('entregas')
+                .update({ status: novoStatus })
+                .eq('id', entregaId)
+                .select();
+
+            if (error) throw error;
+            return data[0];
+        }
+
+        async function deletarEntrega(entregaId) {
+            const { data, error } = await supabase
+                .from('entregas')
+                .delete()
+                .eq('id', entregaId)
+                .select();
+
+            if (error) throw error;
+            return data[0];
+        }
+
+        // Cadastros auxiliares
+        async function cadastrarVeiculo() {
+            const placa = document.getElementById('placa').value.toUpperCase();
+            const modelo = document.getElementById('modelo').value;
+
+            if (!placa || !modelo) {
+                showToast('Preencha placa e modelo!', 'error');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="loading"></div> Cadastrando...';
+            btn.disabled = true;
+
+            try {
+                const { error } = await supabase.from('veiculos').insert([{ placa, modelo }]);
+                if (error) throw error;
+
+                showToast('✅ Veículo cadastrado com sucesso!', 'success');
+                document.getElementById('placa').value = '';
+                document.getElementById('modelo').value = '';
+                carregarVeiculos();
+                carregarSelects();
+            } catch (error) {
+                showToast('❌ Erro: ' + error.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function cadastrarMotorista() {
+            const nome = document.getElementById('nomeMotorista').value;
+            const cnh = document.getElementById('cnh').value;
+
+            if (!nome || !cnh) {
+                showToast('Preencha nome e CNH!', 'error');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="loading"></div> Cadastrando...';
+            btn.disabled = true;
+
+            try {
+                const { error } = await supabase.from('motoristas').insert([{ nome, cnh }]);
+                if (error) throw error;
+
+                showToast('✅ Motorista cadastrado com sucesso!', 'success');
+                document.getElementById('nomeMotorista').value = '';
+                document.getElementById('cnh').value = '';
+                carregarMotoristas();
+                carregarSelects();
+            } catch (error) {
+                showToast('❌ Erro: ' + error.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // Carregar dados
+        async function carregarMotoristas() {
+            const { data, error } = await supabase.from('motoristas').select('*');
+            if (error) return;
+
+            const tbody = document.getElementById('listaMotoristas');
+            if (!data.length) {
+                tbody.innerHTML = '<tr><td colspan="3">Nenhum motorista cadastrado</td></tr>';
+                return;
+            }
+            tbody.innerHTML = data.map(m => `
+                <tr><td>${m.id}</td><td><i class="fas fa-user"></i> ${m.nome}</td><td>${m.cnh}</td></tr>
+            `).join('');
+        }
+
+        async function carregarVeiculos() {
+            const { data, error } = await supabase.from('veiculos').select('*');
+            if (error) return;
+
+            const tbody = document.getElementById('listaVeiculos');
+            if (!data.length) {
+                tbody.innerHTML = '<tr><td colspan="3">Nenhum veículo cadastrado</td></tr>';
+                return;
+            }
+            tbody.innerHTML = data.map(v => `
+                <tr><td>${v.id}</td><td><i class="fas fa-truck"></i> ${v.placa}</td><td>${v.modelo}</td></tr>
+            `).join('');
+        }
+
+        async function carregarSelects() {
+            const { data: motoristas } = await supabase.from('motoristas').select('*');
+            const motoristaSelect = document.getElementById('selectMotorista');
+            motoristaSelect.innerHTML = '<option value="">👨‍✈️ Selecione um motorista</option>';
+            if (motoristas) {
+                motoristas.forEach(m => {
+                    motoristaSelect.innerHTML += `<option value="${m.id}">👨‍✈️ ${m.nome}</option>`;
+                });
+            }
+
+            const { data: veiculos } = await supabase.from('veiculos').select('*');
+            const veiculoSelect = document.getElementById('selectVeiculo');
+            veiculoSelect.innerHTML = '<option value="">🚚 Selecione um veículo</option>';
+            if (veiculos) {
+                veiculos.forEach(v => {
+                    veiculoSelect.innerHTML += `<option value="${v.id}">🚚 ${v.placa} - ${v.modelo}</option>`;
+                });
+            }
+        }
+
+        // Exibição
+        async function carregarEntregas() {
+            const filtro = document.getElementById('filtroStatus').value;
+            const entregas = await listarEntregas(filtro);
+            const tbody = document.getElementById('listaEntregas');
+
+            if (!entregas.length) {
+                tbody.innerHTML = '<tr><td colspan="6">📭 Nenhuma entrega encontrada</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = entregas.map(e => {
+                let statusClass = '';
+                let statusIcon = '';
+                if (e.status === 'pendente') {
+                    statusClass = 'status-pendente';
+                    statusIcon = '<i class="fas fa-hourglass-half"></i>';
+                } else if (e.status === 'em rota') {
+                    statusClass = 'status-em-rota';
+                    statusIcon = '<i class="fas fa-truck"></i>';
+                } else {
+                    statusClass = 'status-entregue';
+                    statusIcon = '<i class="fas fa-check-circle"></i>';
+                }
+
+                return `
+                    <tr>
+                        <td><strong>#${e.id}</strong></td>
+                        <td><i class="fas fa-user"></i> ${e.motoristas?.nome || '-'}</td>
+                        <td><i class="fas fa-truck"></i> ${e.veiculos?.placa || '-'}</td>
+                        <td><i class="fas fa-map-marker-alt"></i> ${e.destino}</td>
+                        <td><span class="status-badge ${statusClass}">${statusIcon} ${e.status}</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-success btn-sm" onclick="atualizarStatus(${e.id}, 'pendente')">
+                                <i class="fas fa-hourglass-half"></i> Pendente
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="atualizarStatus(${e.id}, 'em rota')">
+                                <i class="fas fa-truck"></i> Em Rota
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="atualizarStatus(${e.id}, 'entregue')">
+                                <i class="fas fa-check"></i> Entregue
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="removerEntrega(${e.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function atualizarStatus(id, status) {
+            await atualizarStatusEntrega(id, status);
+            carregarEntregas();
+            atualizarKPIs();
+            showToast(`✅ Status atualizado para "${status}"!`, 'success');
+        }
+
+        async function removerEntrega(id) {
+            if (confirm('⚠️ Tem certeza que deseja cancelar esta entrega?')) {
+                await deletarEntrega(id);
+                carregarEntregas();
+                atualizarKPIs();
+                showToast('🗑️ Entrega removida com sucesso!', 'success');
+            }
+        }
+
+        async function atualizarKPIs() {
+            const todas = await listarEntregas();
+            const pendentes = await listarEntregas('pendente');
+            const emRota = await listarEntregas('em rota');
+            const entregues = await listarEntregas('entregue');
+
+            document.getElementById('kpiTotal').innerText = todas.length;
+            document.getElementById('kpiPendentes').innerText = pendentes.length;
+            document.getElementById('kpiEmRota').innerText = emRota.length;
+            document.getElementById('kpiEntregues').innerText = entregues.length;
+            document.getElementById('totalEntregasRealizadas').innerText = entregues.length;
+        }
+
+        async function init() {
+            await carregarMotoristas();
+            await carregarVeiculos();
+            await carregarSelects();
+            await carregarEntregas();
+            await atualizarKPIs();
+            showToast('🚚 Sistema Flash Logística pronto para uso!', 'success');
+        }
+
+        init();
+    </script>
+</body>
+</html>
